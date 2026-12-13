@@ -15,328 +15,62 @@
 
   <style>
     /* ========================================================================
-       DESIGN TOKENS & PALET WARNA WAJIB SMA ISLAM TERPADU AL ISHLAH
+       HALAMAN PENGANTAR (LANDING VIEW) & HALAMAN LOGIN
        ======================================================================== */
-    :root {
-      --color-main: #FFFFFF;
-      --color-highlight-1: #344B35; /* Dark Army Green */
-      --color-highlight-1-hover: #273928;
-      --color-highlight-2: #6B7280; /* Gray */
-      --color-bg: #F5F6F4;
-      --color-light-green: #E8EFE8;
-      --color-dark-text: #202820;
-      --color-border: #E5E7EB;
-      --color-danger: #DC2626;
-      --color-danger-bg: #FEF2F2;
-      --color-warning: #D97706;
-      --color-warning-bg: #FFFBEB;
-      --color-success: #15803D;
-      --color-success-bg: #F0FDF4;
-      --shadow-sm: 0 1px 3px rgba(32, 40, 32, 0.06);
-      --shadow-md: 0 4px 12px rgba(32, 40, 32, 0.08);
-      --shadow-lg: 0 10px 25px rgba(32, 40, 32, 0.12);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --sidebar-width: 268px;
-      --header-height: 66px;
+    #intro-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at top right, var(--color-light-green), var(--color-bg) 65%);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    .intro-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-
-    html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--color-bg);
-      color: var(--color-dark-text);
-      line-height: 1.5;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* ========================================================================
-       KOMPONEN GLOBAL & UTILITAS
-       ======================================================================== */
-    .hidden { display: none !important; }
-    .flex { display: flex; }
-    .flex-col { flex-direction: column; }
-    .items-center { align-items: center; }
-    .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
-    .flex-wrap { flex-wrap: wrap; }
-    .gap-1 { gap: 4px; }
-    .gap-2 { gap: 8px; }
-    .gap-3 { gap: 12px; }
-    .gap-4 { gap: 16px; }
-    .w-full { width: 100%; }
-    .mt-1 { margin-top: 4px; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
-    .mt-4 { margin-top: 16px; }
-    .mb-1 { margin-bottom: 4px; }
-    .mb-2 { margin-bottom: 8px; }
-    .mb-3 { margin-bottom: 12px; }
-    .mb-4 { margin-bottom: 16px; }
-    .pt-3 { padding-top: 12px; }
-    .pb-2 { padding-bottom: 8px; }
-    .py-1 { padding-top: 4px; padding-bottom: 4px; }
-    .text-xs { font-size: 0.75rem; }
-    .text-sm { font-size: 0.875rem; }
-    .text-base { font-size: 1rem; }
-    .text-lg { font-size: 1.125rem; }
-    .text-xl { font-size: 1.25rem; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .text-center { text-align: center; }
-    .text-muted { color: var(--color-highlight-2); }
-    .text-primary { color: var(--color-highlight-1); }
-    .text-danger { color: var(--color-danger); }
-
-    /* Buttons (Ramah Sentuhan HP >= 42px) */
-    .btn {
-      display: inline-flex;
+    .intro-main {
+      flex: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-decoration: none;
+      padding: 32px 20px;
     }
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .btn-primary {
-      background-color: var(--color-highlight-1);
-      color: var(--color-main);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--color-highlight-1-hover);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-secondary {
-      background-color: var(--color-light-green);
-      color: var(--color-highlight-1);
-      border-color: #C7D7C7;
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background-color: #DCE7DC;
-    }
-    .btn-outline {
-      background-color: var(--color-main);
-      color: var(--color-dark-text);
-      border-color: var(--color-border);
-    }
-    .btn-outline:hover:not(:disabled) {
-      background-color: var(--color-bg);
-    }
-    .btn-danger {
-      background-color: var(--color-danger);
-      color: #FFFFFF;
-    }
-    .btn-sm {
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 14px;
-    }
-    .form-label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--color-dark-text);
-    }
-    .form-control {
+    .intro-hero-card {
       width: 100%;
-      min-height: 42px;
-      padding: 10px 12px;
+      max-width: 860px;
+      background: var(--color-main);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background-color: var(--color-main);
-      color: var(--color-dark-text);
-      font-size: 0.9rem;
-      font-family: inherit;
-      transition: border-color 0.15s;
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
     }
-    .form-control:focus {
-      outline: none;
-      border-color: var(--color-highlight-1);
-      box-shadow: 0 0 0 3px var(--color-light-green);
-    }
-
-    /* Cards & Grids */
-    .card {
-      background-color: var(--color-main);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .grid-stats {
+    .intro-features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      margin-top: 28px;
+      text-align: left;
     }
     @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .grid-stats { grid-template-columns: repeat(2, 1fr); }
+      .intro-features { grid-template-columns: 1fr; }
+      .intro-hero-card { padding: 28px 20px; }
+      .intro-navbar { padding: 12px 16px; }
     }
-    @media (max-width: 420px) {
-      .grid-stats { grid-template-columns: 1fr; }
-    }
-
-    .stat-card {
-      background: var(--color-main);
+    .intro-feature-box {
+      background: var(--color-bg);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
-    }
-    .stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background-color: var(--color-light-green);
-      color: var(--color-highlight-1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--color-dark-text);
-    }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--color-highlight-2);
-      font-weight: 500;
     }
 
-    /* Badges */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #BBF7D0; }
-    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid #FDE68A; }
-    .badge-danger  { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #FECACA; }
-    .badge-neutral { background: #F3F4F6; color: var(--color-highlight-2); border: 1px solid var(--color-border); }
-    .badge-primary { background: var(--color-light-green); color: var(--color-highlight-1); border: 1px solid #C7D7C7; }
-    .badge-secondary { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
-
-    /* Tables (Horizontal Scroll on Mobile) */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      background: var(--color-main);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 600px;
-    }
-    th, td {
-      padding: 11px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--color-border);
-      font-size: 0.85rem;
-    }
-    th {
-      background-color: var(--color-light-green);
-      color: var(--color-highlight-1);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background-color: #FAFBF9; }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background-color: var(--color-light-green);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background-color: var(--color-highlight-1);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    /* ========================================================================
-       LOADING SCREEN & SKELETON
-       ======================================================================== */
-    #app-loading-screen {
-      position: fixed;
-      inset: 0;
-      background-color: var(--color-main);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 24px;
-      text-align: center;
-    }
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid var(--color-light-green);
-      border-top-color: var(--color-highlight-1);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .skeleton {
-      background: linear-gradient(90deg, #ECEEEB 25%, #F5F6F4 50%, #ECEEEB 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-      border-radius: 8px;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    /* ========================================================================
-       HALAMAN LOGIN
-       ======================================================================== */
     #login-view {
       min-height: 100vh;
       display: flex;
@@ -678,10 +412,74 @@
   </div>
 
   <!-- ======================================================================
+       HALAMAN PENGANTAR (LANDING PAGE)
+       ====================================================================== -->
+  <div id="intro-view" class="hidden">
+    <header class="intro-navbar">
+      <div class="flex items-center gap-3">
+        <div id="intro-nav-logo-slot" style="width: 40px; height: 40px; flex-shrink: 0;"></div>
+        <div>
+          <div class="font-bold text-sm text-primary">MUTABA’AH YAUMIYAH</div>
+          <div class="text-xs text-muted">SMA Islam Terpadu Al Ishlah</div>
+        </div>
+      </div>
+      <!-- Tombol Masuk di bagian pojok kanan atas -->
+      <button type="button" class="btn btn-primary btn-sm" onclick="showLoginView()">
+        <i class="fa-solid fa-right-to-bracket"></i> Masuk
+      </button>
+    </header>
+
+    <main class="intro-main">
+      <div class="intro-hero-card">
+        <div class="flex flex-col items-center">
+          <div id="intro-hero-logo-slot" style="width: 96px; height: 96px;" class="mb-3"></div>
+          <span class="badge badge-primary mb-2">SISTEM PEMBINAAN IBADAH & KARAKTER</span>
+          <h1 class="text-xl font-bold text-primary" style="font-size: 1.5rem;">
+            Mutaba’ah Yaumiyah Digital
+          </h1>
+          <p class="text-sm font-semibold text-muted mt-1">SMA ISLAM TERPADU AL ISHLAH</p>
+          <p class="text-sm text-muted mt-3" style="max-width: 620px; line-height: 1.65;">
+            Platform pemantauan amalan harian, pembinaan karakter islami, serta pelaporan perkembangan ibadah siswa secara terpadu bersama Musyrif, Musyrifah, dan Orang Tua/Wali.
+          </p>
+        </div>
+
+        <div class="intro-features">
+          <div class="intro-feature-box">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-list-check"></i></div>
+            <h3 class="font-bold text-sm text-primary mb-1">Pencatatan Amalan Harian</h3>
+            <p class="text-xs text-muted">Siswa mencatat pelaksanaan sholat berjamaah, tilawah Al-Qur’an, dzikir, serta kedisiplinan asrama setiap hari.</p>
+          </div>
+          <div class="intro-feature-box">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3 class="font-bold text-sm text-primary mb-1">Verifikasi Pembina</h3>
+            <p class="text-xs text-muted">Musyrif dan Musyrifah memverifikasi laporan harian serta memberikan catatan evaluasi pembinaan secara berkala.</p>
+          </div>
+          <div class="intro-feature-box">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-people-roof"></i></div>
+            <h3 class="font-bold text-sm text-primary mb-1">Sinergi Orang Tua</h3>
+            <p class="text-xs text-muted">Orang tua/wali dapat memantau grafik capaian ibadah dan catatan pembinaan putra-putrinya secara transparan.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 text-xs text-muted" style="border-top: 1px solid var(--color-border);">
+          Silakan tekan tombol <strong>Masuk</strong> di pojok kanan atas untuk login menggunakan akun Anda.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
        HALAMAN LOGIN
        ====================================================================== -->
   <div id="login-view" class="hidden">
     <div class="login-card">
+      <div class="flex items-center justify-between mb-3">
+        <button type="button" class="btn btn-outline btn-sm" onclick="showIntroView()">
+          <i class="fa-solid fa-arrow-left"></i> Kembali
+        </button>
+        <span class="text-xs text-muted font-semibold">Portal Login</span>
+      </div>
+
       <div class="flex flex-col items-center text-center mb-4">
         <div id="login-logo-slot" style="width: 88px; height: 88px;" class="mb-2"></div>
         <h1 class="text-lg font-bold text-primary">MUTABA’AH YAUMIYAH</h1>
@@ -801,7 +599,7 @@
        KONFIGURASI API GOOGLE APPS SCRIPT & LOGO SEKOLAH
        Ganti API_URL dengan URL Web App Apps Script Anda setelah deploy.
        ======================================================================== */
-    const API_URL = "MASUKKAN_URL_WEB_APP";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzZEjM3vAVwdHQgsUWm433-arZcNcXf6-22zIe270zGzf51vO5amj7bxrECFKJylqU_/exec";
 
     // Nama file logo di repositori GitHub (sejajar dengan index.html).
     // Cukup upload file gambar logo Anda ke GitHub dengan nama "logo.png".
@@ -829,7 +627,7 @@
         SCHOOL_LOGO_URL !== "MASUKKAN_URL_LOGO_ASLI_GITHUB" &&
         SCHOOL_LOGO_URL.trim() !== "";
 
-      ['loading-logo-slot', 'login-logo-slot', 'sidebar-logo-slot', 'header-logo-mobile'].forEach(id => {
+      ['loading-logo-slot', 'intro-nav-logo-slot', 'intro-hero-logo-slot', 'login-logo-slot', 'sidebar-logo-slot', 'header-logo-mobile'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.innerHTML = '';
@@ -1026,8 +824,21 @@
       if (APP_STATE.prayerCountdownTimer) clearInterval(APP_STATE.prayerCountdownTimer);
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('app-loading-screen').classList.add('hidden');
-      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('intro-view').classList.remove('hidden');
       loadLoginDirectory();
+    }
+
+    function showLoginView() {
+      document.getElementById('intro-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      const usnInput = document.getElementById('login-username');
+      if (usnInput) usnInput.focus();
+    }
+
+    function showIntroView() {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('intro-view').classList.remove('hidden');
     }
 
     async function loadLoginDirectory() {
@@ -1131,6 +942,7 @@
 
     function enterAppShell() {
       document.getElementById('app-loading-screen').classList.add('hidden');
+      document.getElementById('intro-view').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
