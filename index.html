@@ -15,62 +15,395 @@
 
   <style>
     /* ========================================================================
-       HALAMAN PENGANTAR (LANDING VIEW) & HALAMAN LOGIN
+       DESIGN TOKENS & PALET WARNA WAJIB SMA ISLAM TERPADU AL ISHLAH
        ======================================================================== */
-    #intro-view {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: radial-gradient(circle at top right, var(--color-light-green), var(--color-bg) 65%);
+    :root {
+      --color-main: #FFFFFF;
+      --color-highlight-1: #344B35; /* Dark Army Green */
+      --color-highlight-1-hover: #273928;
+      --color-highlight-2: #6B7280; /* Gray */
+      --color-bg: #F5F6F4;
+      --color-light-green: #E8EFE8;
+      --color-dark-text: #202820;
+      --color-border: #E5E7EB;
+      --color-danger: #DC2626;
+      --color-danger-bg: #FEF2F2;
+      --color-warning: #D97706;
+      --color-warning-bg: #FFFBEB;
+      --color-success: #15803D;
+      --color-success-bg: #F0FDF4;
+      --shadow-sm: 0 1px 3px rgba(32, 40, 32, 0.06);
+      --shadow-md: 0 4px 12px rgba(32, 40, 32, 0.08);
+      --shadow-lg: 0 10px 25px rgba(32, 40, 32, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-width: 268px;
+      --header-height: 66px;
     }
-    .intro-navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      background-color: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--color-border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .intro-main {
-      flex: 1;
-      display: flex;
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-dark-text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ========================================================================
+       KOMPONEN GLOBAL & UTILITAS
+       ======================================================================== */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .w-full { width: 100%; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .pt-3 { padding-top: 12px; }
+    .pb-2 { padding-bottom: 8px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--color-highlight-2); }
+    .text-primary { color: var(--color-highlight-1); }
+    .text-danger { color: var(--color-danger); }
+
+    /* Buttons (Ramah Sentuhan HP >= 42px) */
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
     }
-    .intro-hero-card {
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--color-highlight-1);
+      color: var(--color-main);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--color-highlight-1-hover);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary {
+      background-color: var(--color-light-green);
+      color: var(--color-highlight-1);
+      border-color: #C7D7C7;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #DCE7DC;
+    }
+    .btn-outline {
+      background-color: var(--color-main);
+      color: var(--color-dark-text);
+      border-color: var(--color-border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--color-bg);
+    }
+    .btn-danger {
+      background-color: var(--color-danger);
+      color: #FFFFFF;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--color-dark-text);
+    }
+    .form-control {
       width: 100%;
-      max-width: 860px;
-      background: var(--color-main);
+      min-height: 42px;
+      padding: 10px 12px;
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 40px 32px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-main);
+      color: var(--color-dark-text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.15s;
     }
-    .intro-features {
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-highlight-1);
+      box-shadow: 0 0 0 3px var(--color-light-green);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background-color: var(--color-main);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grid-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-top: 28px;
-      text-align: left;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
     @media (max-width: 768px) {
-      .intro-features { grid-template-columns: 1fr; }
-      .intro-hero-card { padding: 28px 20px; }
-      .intro-navbar { padding: 12px 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-stats { grid-template-columns: repeat(2, 1fr); }
     }
-    .intro-feature-box {
-      background: var(--color-bg);
+    @media (max-width: 420px) {
+      .grid-stats { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--color-main);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--color-light-green);
+      color: var(--color-highlight-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-dark-text);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-highlight-2);
+      font-weight: 500;
     }
 
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #BBF7D0; }
+    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid #FDE68A; }
+    .badge-danger  { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #FECACA; }
+    .badge-neutral { background: #F3F4F6; color: var(--color-highlight-2); border: 1px solid var(--color-border); }
+    .badge-primary { background: var(--color-light-green); color: var(--color-highlight-1); border: 1px solid #C7D7C7; }
+    .badge-secondary { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+
+    /* Tables (Horizontal Scroll on Mobile) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: var(--color-main);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.85rem;
+    }
+    th {
+      background-color: var(--color-light-green);
+      color: var(--color-highlight-1);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #FAFBF9; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--color-light-green);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--color-highlight-1);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ========================================================================
+       LOADING SCREEN & SKELETON
+       ======================================================================== */
+    #app-loading-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-main);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--color-light-green);
+      border-top-color: var(--color-highlight-1);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .skeleton {
+      background: linear-gradient(90deg, #ECEEEB 25%, #F5F6F4 50%, #ECEEEB 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ========================================================================
+       HALAMAN LANDING PAGE
+       ======================================================================== */
+    #landing-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg);
+    }
+    .landing-navbar {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      padding: 12px 24px;
+    }
+    .landing-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .landing-hero {
+      padding: 56px 24px 48px;
+      background: radial-gradient(circle at top right, var(--color-light-green) 0%, var(--color-bg) 65%);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .hero-single {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-actions {
+      justify-content: center;
+    }
+    .hero-badges {
+      justify-content: center;
+    }
+    .landing-section {
+      padding: 48px 24px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--color-main);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .landing-footer {
+      margin-top: auto;
+      background: var(--color-main);
+      border-top: 1px solid var(--color-border);
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* ========================================================================
+       HALAMAN LOGIN
+       ======================================================================== */
     #login-view {
       min-height: 100vh;
       display: flex;
@@ -412,60 +745,162 @@
   </div>
 
   <!-- ======================================================================
-       HALAMAN PENGANTAR (LANDING PAGE)
+       HALAMAN LANDING PAGE (BERANDA UTAMA)
        ====================================================================== -->
-  <div id="intro-view" class="hidden">
-    <header class="intro-navbar">
-      <div class="flex items-center gap-3">
-        <div id="intro-nav-logo-slot" style="width: 40px; height: 40px; flex-shrink: 0;"></div>
-        <div>
-          <div class="font-bold text-sm text-primary">MUTABA’AH YAUMIYAH</div>
-          <div class="text-xs text-muted">SMA Islam Terpadu Al Ishlah</div>
+  <div id="landing-view" class="hidden">
+    <header class="landing-navbar">
+      <div class="landing-container flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="landing-nav-logo" style="width: 42px; height: 42px; flex-shrink: 0;"></div>
+          <div>
+            <div class="font-bold text-sm text-primary">MUTABA’AH YAUMIYAH</div>
+            <div class="text-xs text-muted">SMA Islam Terpadu Al Ishlah</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="#kata-pengantar" class="btn btn-outline btn-sm" style="display: inline-flex;">Kata Pengantar</a>
+          <a href="#fitur-unggulan" class="btn btn-outline btn-sm" style="display: inline-flex;">Fitur</a>
+          <button type="button" class="btn btn-primary btn-sm" onclick="showLoginPage()">
+            <i class="fa-solid fa-right-to-bracket"></i> Masuk Portal
+          </button>
         </div>
       </div>
-      <!-- Tombol Masuk di bagian pojok kanan atas -->
-      <button type="button" class="btn btn-primary btn-sm" onclick="showLoginView()">
-        <i class="fa-solid fa-right-to-bracket"></i> Masuk
-      </button>
     </header>
 
-    <main class="intro-main">
-      <div class="intro-hero-card">
-        <div class="flex flex-col items-center">
-          <div id="intro-hero-logo-slot" style="width: 96px; height: 96px;" class="mb-3"></div>
-          <span class="badge badge-primary mb-2">SISTEM PEMBINAAN IBADAH & KARAKTER</span>
-          <h1 class="text-xl font-bold text-primary" style="font-size: 1.5rem;">
-            Mutaba’ah Yaumiyah Digital
+    <section class="landing-hero">
+      <div class="landing-container hero-single">
+        <div>
+          <div class="hero-badges flex items-center gap-2 mb-3 flex-wrap">
+            <span class="badge badge-primary"><i class="fa-solid fa-mosque"></i> Pembinaan Ibadah & Karakter</span>
+            <span class="badge badge-neutral">Kelas X • XI • XII</span>
+          </div>
+          <div class="text-sm font-bold text-primary mb-2" style="letter-spacing: 0.2px;">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </div>
+          <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.2; font-weight: 700; color: var(--color-dark-text);">
+            Pantau Konsistensi Ibadah & Akhlak Harian Secara Terpadu
           </h1>
-          <p class="text-sm font-semibold text-muted mt-1">SMA ISLAM TERPADU AL ISHLAH</p>
-          <p class="text-sm text-muted mt-3" style="max-width: 620px; line-height: 1.65;">
-            Platform pemantauan amalan harian, pembinaan karakter islami, serta pelaporan perkembangan ibadah siswa secara terpadu bersama Musyrif, Musyrifah, dan Orang Tua/Wali.
+          <p class="text-sm text-muted mt-3" style="max-width: 620px; margin-left: auto; margin-right: auto; font-size: 0.95rem;">
+            Selamat datang di portal digital resmi <strong>SMA Islam Terpadu Al Ishlah</strong> untuk mencatat, memverifikasi, dan mengevaluasi amalan harian siswa bersama Musyrif, Musyrifah, dan Orang Tua/Wali.
           </p>
-        </div>
-
-        <div class="intro-features">
-          <div class="intro-feature-box">
-            <div class="stat-icon mb-2"><i class="fa-solid fa-list-check"></i></div>
-            <h3 class="font-bold text-sm text-primary mb-1">Pencatatan Amalan Harian</h3>
-            <p class="text-xs text-muted">Siswa mencatat pelaksanaan sholat berjamaah, tilawah Al-Qur’an, dzikir, serta kedisiplinan asrama setiap hari.</p>
+          <div class="hero-actions flex items-center gap-3 mt-4 flex-wrap">
+            <button type="button" class="btn btn-primary" style="padding: 12px 24px;" onclick="showLoginPage()">
+              <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Aplikasi
+            </button>
           </div>
-          <div class="intro-feature-box">
-            <div class="stat-icon mb-2"><i class="fa-solid fa-clipboard-check"></i></div>
-            <h3 class="font-bold text-sm text-primary mb-1">Verifikasi Pembina</h3>
-            <p class="text-xs text-muted">Musyrif dan Musyrifah memverifikasi laporan harian serta memberikan catatan evaluasi pembinaan secara berkala.</p>
-          </div>
-          <div class="intro-feature-box">
-            <div class="stat-icon mb-2"><i class="fa-solid fa-people-roof"></i></div>
-            <h3 class="font-bold text-sm text-primary mb-1">Sinergi Orang Tua</h3>
-            <p class="text-xs text-muted">Orang tua/wali dapat memantau grafik capaian ibadah dan catatan pembinaan putra-putrinya secara transparan.</p>
-          </div>
-        </div>
-
-        <div class="mt-4 pt-3 text-xs text-muted" style="border-top: 1px solid var(--color-border);">
-          Silakan tekan tombol <strong>Masuk</strong> di pojok kanan atas untuk login menggunakan akun Anda.
         </div>
       </div>
-    </main>
+    </section>
+
+    <!-- KATA PENGANTAR & SAMBUTAN PEMBINAAN -->
+    <section id="kata-pengantar" class="landing-section" style="background: var(--color-main); border-bottom: 1px solid var(--color-border);">
+      <div class="landing-container" style="max-width: 860px;">
+        <div class="card" style="padding: 28px; border-left: 5px solid var(--color-highlight-1);">
+          <div class="flex items-center gap-2 text-xs font-bold text-primary uppercase mb-2">
+            <i class="fa-solid fa-book-quran"></i>
+            <span>Kata Pengantar & Muqaddimah</span>
+          </div>
+          <h2 class="text-xl font-bold mb-3" style="color: var(--color-dark-text);">
+            Membangun Generasi Qur’ani yang Istiqamah dalam Ibadah dan Berakhlak Mulia
+          </h2>
+
+          <div class="text-sm" style="color: var(--color-dark-text); line-height: 1.75; display: flex; flex-direction: column; gap: 12px;">
+            <p class="font-semibold text-primary">
+              Bismillahirrahmanirrahim.<br>
+              Assalamu’alaikum Warahmatullahi Wabarakatuh.
+            </p>
+            <p>
+              Segala puji bagi Allah Subhanahu wa Ta’ala yang telah melimpahkan nikmat iman, Islam, dan hidayah-Nya kepada kita semua. Shalawat serta salam semoga senantiasa tercurah kepada teladan utama kita, Nabi Muhammad Shallallahu ‘alaihi wa Sallam, beserta keluarga, sahabat, dan umatnya yang istiqamah di jalan kebenaran hingga akhir zaman.
+            </p>
+            <p>
+              Pembinaan karakter dan kedisiplinan ibadah harian merupakan ruh utama pendidikan di <strong>SMA Islam Terpadu Al Ishlah</strong>. Melalui aplikasi <strong>Mutaba’ah Yaumiyah</strong> ini, sekolah menghadirkan sarana evaluasi diri (<em>muhasabah</em>) bagi seluruh peserta didik kelas X, XI, dan XII agar senantiasa menjaga sholat berjamaah, interaksi dengan Al-Qur’an, dzikir harian, serta adab dalam kehidupan sehari-hari.
+            </p>
+            <p>
+              Kehadiran sistem ini juga menjadi jembatan sinergi antara <strong>Siswa</strong>, <strong>Musyrif/Musyrifah</strong>, dan <strong>Orang Tua/Wali</strong> dalam mendampingi tumbuh kembang spiritual ananda secara berkelanjutan, terukur, dan penuh keteladanan. Semoga ikhtiar kecil ini menjadi pemberat timbangan amal shalih kita di sisi Allah Subhanahu wa Ta’ala.
+            </p>
+            <p class="font-semibold text-primary">
+              Wassalamu’alaikum Warahmatullahi Wabarakatuh.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 flex items-center justify-between flex-wrap gap-3" style="border-top: 1px solid var(--color-border);">
+            <div>
+              <div class="font-bold text-sm text-primary">Tim Pembinaan & Kesantrian</div>
+              <div class="text-xs text-muted">SMA Islam Terpadu Al Ishlah</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showLoginPage()">
+              Lanjut Masuk ke Portal <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur-unggulan" class="landing-section">
+      <div class="landing-container">
+        <div class="text-center mb-4">
+          <div class="text-xs font-bold text-primary uppercase">EKOSISTEM PEMBINAAN</div>
+          <h2 class="text-xl font-bold mt-1">Akses Terintegrasi Untuk Setiap Peran</h2>
+          <p class="text-sm text-muted mt-1">Dirancang ringan, cepat, dan ramah digunakan melalui perangkat ponsel maupun komputer.</p>
+        </div>
+
+        <div class="feature-grid mt-4">
+          <div class="feature-card">
+            <div class="stat-icon mb-3"><i class="fa-solid fa-user-graduate"></i></div>
+            <h3 class="font-bold text-base mb-1">Portal Siswa</h3>
+            <p class="text-xs text-muted">Pengisian checklist ibadah harian yang praktis, pantauan grafik perkembangan 7 hari, jadwal sholat otomatis, dan papan peringkat.</p>
+          </div>
+          <div class="feature-card">
+            <div class="stat-icon mb-3"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3 class="font-bold text-base mb-1">Musyrif & Musyrifah</h3>
+            <p class="text-xs text-muted">Verifikasi laporan harian kelompok binaan, pencatatan kedisiplinan, serta pengiriman catatan pembinaan personal.</p>
+          </div>
+          <div class="feature-card">
+            <div class="stat-icon mb-3"><i class="fa-solid fa-people-roof"></i></div>
+            <h3 class="font-bold text-base mb-1">Pemantauan Orang Tua</h3>
+            <p class="text-xs text-muted">Orang tua/wali dapat memantau capaian ibadah mingguan, bulanan, poin bersih, dan catatan pembina untuk ananda secara transparan.</p>
+          </div>
+          <div class="feature-card">
+            <div class="stat-icon mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="font-bold text-base mb-1">Keamanan & Privasi Data</h3>
+            <p class="text-xs text-muted">Dilengkapi enkripsi kata sandi, audit log aktivitas, pembatasan privasi akun orang tua, dan penyimpanan antrian saat sinyal lemah.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alur-sistem" class="landing-section" style="background: var(--color-main); border-top: 1px solid var(--color-border);">
+      <div class="landing-container">
+        <div class="text-center mb-4">
+          <h2 class="text-xl font-bold">Alur Pembinaan Harian</h2>
+        </div>
+        <div class="grid-stats">
+          <div class="stat-card text-center">
+            <div class="font-bold text-primary text-sm">1. Pengisian Harian</div>
+            <p class="text-xs text-muted">Siswa mengisi checklist amalan wajib, sunnah, tilawah, dan adab setiap hari.</p>
+          </div>
+          <div class="stat-card text-center">
+            <div class="font-bold text-primary text-sm">2. Verifikasi Pembina</div>
+            <p class="text-xs text-muted">Musyrif/Musyrifah memeriksa dan mengesahkan laporan harian kelompok binaannya.</p>
+          </div>
+          <div class="stat-card text-center">
+            <div class="font-bold text-primary text-sm">3. Kalkulasi Poin</div>
+            <p class="text-xs text-muted">Sistem mencatat poin secara otomatis pada buku besar poin dan memperbarui peringkat.</p>
+          </div>
+          <div class="stat-card text-center">
+            <div class="font-bold text-primary text-sm">4. Laporan Orang Tua</div>
+            <p class="text-xs text-muted">Orang tua dapat memantau rekap perkembangan ananda kapan saja secara real-time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <div class="landing-container">
+        <div class="font-bold text-sm text-primary">SMA ISLAM TERPADU AL ISHLAH</div>
+        <div class="text-xs text-muted mt-1">Sistem Informasi Mutaba’ah Yaumiyah & Pembinaan Karakter Asrama</div>
+      </div>
+    </footer>
   </div>
 
   <!-- ======================================================================
@@ -473,13 +908,11 @@
        ====================================================================== -->
   <div id="login-view" class="hidden">
     <div class="login-card">
-      <div class="flex items-center justify-between mb-3">
-        <button type="button" class="btn btn-outline btn-sm" onclick="showIntroView()">
-          <i class="fa-solid fa-arrow-left"></i> Kembali
+      <div class="mb-2">
+        <button type="button" class="btn btn-outline btn-sm" onclick="showLandingPage()">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
         </button>
-        <span class="text-xs text-muted font-semibold">Portal Login</span>
       </div>
-
       <div class="flex flex-col items-center text-center mb-4">
         <div id="login-logo-slot" style="width: 88px; height: 88px;" class="mb-2"></div>
         <h1 class="text-lg font-bold text-primary">MUTABA’AH YAUMIYAH</h1>
@@ -602,7 +1035,7 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzZEjM3vAVwdHQgsUWm433-arZcNcXf6-22zIe270zGzf51vO5amj7bxrECFKJylqU_/exec";
 
     // Nama file logo di repositori GitHub (sejajar dengan index.html).
-    // Cukup upload file gambar logo Anda ke GitHub dengan nama "logo.png".
+    // Cukup upload file gambar logo Anda ke GitHub dengan nama "logo-al-ishlah.png".
     const SCHOOL_LOGO_URL = "logo-al-ishlah.png";
 
     /* ========================================================================
@@ -627,7 +1060,7 @@
         SCHOOL_LOGO_URL !== "MASUKKAN_URL_LOGO_ASLI_GITHUB" &&
         SCHOOL_LOGO_URL.trim() !== "";
 
-      ['loading-logo-slot', 'intro-nav-logo-slot', 'intro-hero-logo-slot', 'login-logo-slot', 'sidebar-logo-slot', 'header-logo-mobile'].forEach(id => {
+      ['loading-logo-slot', 'landing-nav-logo', 'login-logo-slot', 'sidebar-logo-slot', 'header-logo-mobile'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.innerHTML = '';
@@ -825,20 +1258,22 @@
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('app-loading-screen').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('intro-view').classList.remove('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
       loadLoginDirectory();
     }
 
-    function showLoginView() {
-      document.getElementById('intro-view').classList.add('hidden');
+    function showLoginPage() {
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('app-loading-screen').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
-      const usnInput = document.getElementById('login-username');
-      if (usnInput) usnInput.focus();
+      const userInp = document.getElementById('login-username');
+      if (userInp) userInp.focus();
     }
 
-    function showIntroView() {
+    function showLandingPage() {
       document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('intro-view').classList.remove('hidden');
+      document.getElementById('app-loading-screen').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
     }
 
     async function loadLoginDirectory() {
@@ -942,7 +1377,7 @@
 
     function enterAppShell() {
       document.getElementById('app-loading-screen').classList.add('hidden');
-      document.getElementById('intro-view').classList.add('hidden');
+      document.getElementById('landing-view').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
