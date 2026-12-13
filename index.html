@@ -609,74 +609,61 @@
        TEMPLATE LOGO RESMI SMA ISLAM TERPADU AL ISHLAH (TERINTEGRASI INLINE)
        ====================================================================== -->
   <template id="school-logo-tpl">
-    <svg class="school-logo-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SMA Islam Terpadu Al Ishlah" style="width:100%;height:100%;display:block;">
-      <defs>
-        <linearGradient id="domeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#1E8E49"/>
-          <stop offset="100%" stop-color="#126632"/>
-        </linearGradient>
-        <filter id="logoShadow" x="-10%" y="-10%" width="120%" height="120%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#111827" flood-opacity="0.14"/>
-        </filter>
-      </defs>
+    <svg class="school-logo-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo SMA Islam Terpadu Al Ishlah" style="width:100%;height:100%;display:block;">
+      <!-- Bingkai Persegi Sudut Membulat (Rounded Square) Putih Bersih -->
+      <rect x="4" y="4" width="232" height="232" rx="44" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
 
-      <!-- Bingkai Latar Putih dengan Sudut Membulat & Garis Hijau Army -->
-      <rect x="6" y="6" width="208" height="208" rx="42" fill="#FFFFFF" stroke="#344B35" stroke-width="4" filter="url(#logoShadow)"/>
-      <rect x="13" y="13" width="194" height="194" rx="35" fill="none" stroke="#E8EFE8" stroke-width="2"/>
+      <!-- Puncak Kubah Utama (Mustaka) -->
+      <path d="M97 50 L102.5 34 L108 50 Z" fill="#1E8E49" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="102.5" y1="27" x2="102.5" y2="34" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>
 
-      <!-- Puncak Hiasan Kubah (Mustaka) -->
-      <path d="M92 46 L98 33 L104 46 Z" fill="url(#domeGrad)" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
-      <circle cx="98" cy="29" r="3" fill="#16803C" stroke="#111827" stroke-width="1.8"/>
+      <!-- Kubah Utama Hijau Masjid -->
+      <path d="M44 98 C44 48, 161 48, 161 98 Z" fill="#1E8E49" stroke="#111827" stroke-width="3.2" stroke-linejoin="round"/>
 
-      <!-- Kubah Hijau Utama Masjid -->
-      <path d="M44 92 C44 48, 152 48, 152 92 Z" fill="url(#domeGrad)" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
-      <!-- Garis Lengkung Ornamen Kubah -->
-      <path d="M62 92 C62 60, 134 60, 134 92" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.45"/>
+      <!-- Penyangga Kubah Hitam (Ujung Lancip Miring ke Atas) -->
+      <path d="M33 88 L43 97 L162 97 L172 88 L172 103 L33 103 Z" fill="#111827"/>
 
-      <!-- Penyangga Kubah Hitam -->
-      <path d="M35 82 L44 91 L152 91 L161 82 L161 97 L35 97 Z" fill="#111827"/>
-
-      <!-- Menara Kanan -->
-      <rect x="169" y="48" width="13" height="106" fill="#111827"/>
-      <rect x="165" y="45" width="21" height="5" rx="1" fill="#111827"/>
-      <rect x="165" y="91" width="21" height="5" rx="1" fill="#111827"/>
+      <!-- Menara Masjid Sisi Kanan -->
+      <rect x="178" y="48" width="14" height="123" fill="#111827"/>
+      <!-- Balkon Atas & Tengah Menara -->
+      <rect x="173" y="44" width="24" height="5" fill="#111827"/>
+      <rect x="173" y="96" width="24" height="5" fill="#111827"/>
       <!-- Kubah Kecil Puncak Menara -->
-      <path d="M167 45 C167 33, 175.5 27, 175.5 21 C175.5 27, 184 33, 184 45 Z" fill="url(#domeGrad)" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M176 44 C176 31, 185 24, 185 18 C185 24, 194 31, 194 44 Z" fill="#1E8E49" stroke="#111827" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="185" y1="12" x2="185" y2="18" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
 
-      <!-- Kaligrafi Kufi Geometris Al-Ishlah -->
+      <!-- Kaligrafi Kufi Geometris Al-Ishlah (مؤسسة تنمية طاقة الأمة / الإصلاح) -->
       <g fill="#111827">
-        <!-- Huruf Sisi Kiri (Alif & Lam-Alif / Ha) -->
-        <rect x="37" y="105" width="26" height="7"/>
-        <rect x="56" y="105" width="7" height="26"/>
-        <rect x="37" y="124" width="26" height="7"/>
-        <rect x="37" y="124" width="7" height="26"/>
-        <rect x="37" y="143" width="26" height="7"/>
+        <!-- Blok Huruf 1 (Kiri) -->
+        <rect x="36" y="111" width="28" height="7.5"/>
+        <rect x="56.5" y="111" width="7.5" height="31"/>
+        <rect x="36" y="134.5" width="28" height="7.5"/>
+        <rect x="36" y="134.5" width="7.5" height="32"/>
+        <rect x="36" y="159" width="28" height="7.5"/>
 
-        <!-- Huruf Tengah-Kiri (Lam) -->
-        <rect x="70" y="105" width="7" height="26"/>
-        <rect x="70" y="124" width="24" height="7"/>
-        <rect x="87" y="105" width="7" height="26"/>
-        <rect x="79" y="124" width="7" height="26"/>
-        <rect x="79" y="143" width="16" height="7"/>
+        <!-- Blok Huruf 2 (Tengah-Kiri) -->
+        <rect x="71" y="111" width="7.5" height="31"/>
+        <rect x="71" y="134.5" width="26" height="7.5"/>
+        <rect x="89.5" y="111" width="7.5" height="31"/>
+        <rect x="80.5" y="134.5" width="7.5" height="32"/>
+        <rect x="80.5" y="159" width="17" height="7.5"/>
 
-        <!-- Huruf Tengah-Kanan (Shad) -->
-        <rect x="102" y="105" width="24" height="7"/>
-        <rect x="102" y="105" width="7" height="26"/>
-        <rect x="119" y="105" width="7" height="26"/>
-        <rect x="102" y="124" width="24" height="7"/>
-        <rect x="102" y="143" width="24" height="7"/>
+        <!-- Blok Huruf 3 (Tengah-Kanan) -->
+        <rect x="104" y="111" width="27" height="7.5"/>
+        <rect x="104" y="111" width="7.5" height="31"/>
+        <rect x="123.5" y="111" width="7.5" height="31"/>
+        <rect x="104" y="134.5" width="27" height="7.5"/>
+        <rect x="104" y="159" width="27" height="7.5"/>
 
-        <!-- Huruf Sisi Kanan (Alif & Lam) -->
-        <rect x="134" y="105" width="7" height="26"/>
-        <rect x="134" y="124" width="26" height="7"/>
-        <rect x="153" y="105" width="7" height="45"/>
-        <rect x="134" y="143" width="26" height="7"/>
+        <!-- Blok Huruf 4 (Kanan) -->
+        <rect x="138" y="111" width="7.5" height="31"/>
+        <rect x="138" y="134.5" width="30" height="7.5"/>
+        <rect x="160.5" y="111" width="7.5" height="55.5"/>
+        <rect x="138" y="159" width="30" height="7.5"/>
       </g>
 
       <!-- Teks Arab Yayasan di Bagian Bawah -->
-      <text x="110" y="176" text-anchor="middle" font-family="'Amiri', 'Traditional Arabic', serif" font-size="16" font-weight="bold" fill="#111827" direction="rtl">مؤسسة تنمية طاقة الأمة</text>
-      <!-- Label Sekolah -->
-      <text x="110" y="195" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#344B35">SMA IT AL ISHLAH</text>
+      <text x="116" y="196" text-anchor="middle" font-family="'Amiri', 'Traditional Arabic', 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#111827" direction="rtl">مؤسسة تنمية طاقة الأمة</text>
     </svg>
   </template>
 
@@ -816,9 +803,9 @@
        ======================================================================== */
     const API_URL = "https://script.google.com/macros/s/AKfycbzZEjM3vAVwdHQgsUWm433-arZcNcXf6-22zIe270zGzf51vO5amj7bxrECFKJylqU_/exec";
 
-    // Kosongkan string ini agar aplikasi langsung memuat Logo Resmi SVG terintegrasi di atas.
-    // Jika ingin memakai file PNG/JPG dari GitHub, isi dengan URL Raw GitHub Anda.
-    const SCHOOL_LOGO_URL = "";
+    // Tempelkan URL gambar logo asli (PNG/JPG/WEBP) dari GitHub di bawah ini
+    // agar logo tampil 100% sama persis di Loading, Login, Sidebar, dan Header.
+    const SCHOOL_LOGO_URL = "MASUKKAN_URL_LOGO_ASLI_GITHUB";
 
     /* ========================================================================
        STATE GLOBAL APLIKASI (TIDAK MENYIMPAN PASSWORD DI LOCALSTORAGE)
@@ -837,7 +824,10 @@
        ======================================================================== */
     function injectSchoolLogos() {
       const tpl = document.getElementById('school-logo-tpl');
-      const hasGithubLogo = SCHOOL_LOGO_URL && SCHOOL_LOGO_URL !== "MASUKKAN_URL_LOGO_GITHUB" && SCHOOL_LOGO_URL.trim() !== "";
+      const hasGithubLogo = SCHOOL_LOGO_URL &&
+        SCHOOL_LOGO_URL !== "MASUKKAN_URL_LOGO_GITHUB" &&
+        SCHOOL_LOGO_URL !== "MASUKKAN_URL_LOGO_ASLI_GITHUB" &&
+        SCHOOL_LOGO_URL.trim() !== "";
 
       ['loading-logo-slot', 'login-logo-slot', 'sidebar-logo-slot', 'header-logo-mobile'].forEach(id => {
         const el = document.getElementById(id);
