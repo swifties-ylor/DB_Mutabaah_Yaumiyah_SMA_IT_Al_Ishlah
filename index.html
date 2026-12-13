@@ -15,31 +15,35 @@
 
   <style>
     /* ========================================================================
-       DESIGN TOKENS & PALET WARNA WAJIB SMA ISLAM TERPADU AL ISHLAH
+       DESIGN TOKENS & PALET WARNA MODERN + GLOW OUTLINE AL ISHLAH
        ======================================================================== */
     :root {
       --color-main: #FFFFFF;
       --color-highlight-1: #344B35; /* Dark Army Green */
       --color-highlight-1-hover: #273928;
+      --color-glow-accent: #10B981; /* Emerald Glow Accent */
+      --color-glow-soft: rgba(16, 185, 129, 0.22);
+      --color-glow-strong: rgba(16, 185, 129, 0.45);
+      --color-glow-border: rgba(52, 75, 53, 0.35);
       --color-highlight-2: #6B7280; /* Gray */
-      --color-bg: #F5F6F4;
+      --color-bg: #F2F5F3;
       --color-light-green: #E8EFE8;
-      --color-dark-text: #202820;
-      --color-border: #E5E7EB;
+      --color-dark-text: #1B241C;
+      --color-border: rgba(52, 75, 53, 0.16);
       --color-danger: #DC2626;
       --color-danger-bg: #FEF2F2;
       --color-warning: #D97706;
       --color-warning-bg: #FFFBEB;
       --color-success: #15803D;
       --color-success-bg: #F0FDF4;
-      --shadow-sm: 0 1px 3px rgba(32, 40, 32, 0.06);
-      --shadow-md: 0 4px 12px rgba(32, 40, 32, 0.08);
-      --shadow-lg: 0 10px 25px rgba(32, 40, 32, 0.12);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --shadow-sm: 0 2px 10px rgba(32, 40, 32, 0.04), 0 0 14px rgba(16, 185, 129, 0.08);
+      --shadow-md: 0 6px 20px rgba(32, 40, 32, 0.07), 0 0 22px rgba(16, 185, 129, 0.18);
+      --shadow-lg: 0 12px 32px rgba(32, 40, 32, 0.12), 0 0 30px rgba(16, 185, 129, 0.25);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
       --sidebar-width: 268px;
-      --header-height: 66px;
+      --header-height: 68px;
     }
 
     * {
@@ -51,6 +55,9 @@
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--color-bg);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(52, 75, 53, 0.06) 0%, transparent 45%);
       color: var(--color-dark-text);
       line-height: 1.5;
       overflow-x: hidden;
@@ -95,20 +102,20 @@
     .text-primary { color: var(--color-highlight-1); }
     .text-danger { color: var(--color-danger); }
 
-    /* Buttons (Ramah Sentuhan HP >= 42px) */
+    /* Buttons (Modern + Subtle Glow) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       min-height: 42px;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       font-size: 0.875rem;
       font-weight: 600;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       text-decoration: none;
     }
     .btn:disabled {
@@ -116,36 +123,49 @@
       cursor: not-allowed;
     }
     .btn-primary {
-      background-color: var(--color-highlight-1);
+      background: linear-gradient(135deg, var(--color-highlight-1), #263A27);
       color: var(--color-main);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: 0 4px 12px rgba(52, 75, 53, 0.22), 0 0 12px rgba(16, 185, 129, 0.18);
     }
     .btn-primary:hover:not(:disabled) {
-      background-color: var(--color-highlight-1-hover);
-      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #273928, #1E2E1F);
+      border-color: var(--color-glow-accent);
+      box-shadow: 0 6px 16px rgba(52, 75, 53, 0.28), 0 0 18px rgba(16, 185, 129, 0.38);
     }
     .btn-secondary {
       background-color: var(--color-light-green);
       color: var(--color-highlight-1);
-      border-color: #C7D7C7;
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.12);
     }
     .btn-secondary:hover:not(:disabled) {
       background-color: #DCE7DC;
+      border-color: var(--color-glow-accent);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.28);
     }
     .btn-outline {
-      background-color: var(--color-main);
+      background-color: rgba(255, 255, 255, 0.85);
       color: var(--color-dark-text);
-      border-color: var(--color-border);
+      border-color: var(--color-glow-border);
     }
     .btn-outline:hover:not(:disabled) {
-      background-color: var(--color-bg);
+      background-color: #FFFFFF;
+      border-color: var(--color-glow-accent);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
     }
     .btn-danger {
-      background-color: var(--color-danger);
+      background: linear-gradient(135deg, #DC2626, #B91C1C);
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+    }
+    .btn-danger:hover:not(:disabled) {
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.38);
     }
     .btn-sm {
       min-height: 36px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       font-size: 0.8rem;
     }
 
@@ -163,38 +183,51 @@
     .form-control {
       width: 100%;
       min-height: 42px;
-      padding: 10px 12px;
-      border: 1px solid var(--color-border);
+      padding: 10px 13px;
+      border: 1px solid var(--color-glow-border);
       border-radius: var(--radius-sm);
-      background-color: var(--color-main);
+      background-color: rgba(255, 255, 255, 0.95);
       color: var(--color-dark-text);
       font-size: 0.9rem;
       font-family: inherit;
-      transition: border-color 0.15s;
+      transition: all 0.2s ease;
     }
     .form-control:focus {
       outline: none;
-      border-color: var(--color-highlight-1);
-      box-shadow: 0 0 0 3px var(--color-light-green);
+      border-color: var(--color-glow-accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16), 0 0 14px rgba(16, 185, 129, 0.25);
     }
 
-    /* Cards & Grids */
+    /* Cards & Grids dengan Efek Glow Outline */
     .card {
-      background-color: var(--color-main);
-      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: var(--radius-md);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      box-shadow: 
+        0 4px 16px rgba(32, 40, 32, 0.04),
+        0 0 18px rgba(16, 185, 129, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
+    .card:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 
+        0 8px 24px rgba(32, 40, 32, 0.06),
+        0 0 24px rgba(16, 185, 129, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+    }
+
     .grid-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 16px;
     }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
     @media (max-width: 768px) {
       .grid-2 { grid-template-columns: 1fr; }
@@ -205,29 +238,44 @@
     }
 
     .stat-card {
-      background: var(--color-main);
-      border: 1px solid var(--color-border);
+      background: linear-gradient(160deg, #FFFFFF 0%, #F9FBF9 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 4px 14px rgba(32, 40, 32, 0.04),
+        0 0 16px rgba(16, 185, 129, 0.14);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-glow-accent);
+      box-shadow: 
+        0 10px 24px rgba(32, 40, 32, 0.08),
+        0 0 26px rgba(16, 185, 129, 0.32);
     }
     .stat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background-color: var(--color-light-green);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-light-green), #D8E8D8);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       color: var(--color-highlight-1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.16);
     }
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--color-dark-text);
     }
     .stat-label {
@@ -241,26 +289,27 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #BBF7D0; }
-    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid #FDE68A; }
-    .badge-danger  { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #FECACA; }
-    .badge-neutral { background: #F3F4F6; color: var(--color-highlight-2); border: 1px solid var(--color-border); }
-    .badge-primary { background: var(--color-light-green); color: var(--color-highlight-1); border: 1px solid #C7D7C7; }
+    .badge-success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid #86EFAC; box-shadow: 0 0 8px rgba(22, 163, 74, 0.14); }
+    .badge-warning { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid #FCD34D; }
+    .badge-danger  { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid #FCA5A5; }
+    .badge-neutral { background: #F3F4F6; color: var(--color-highlight-2); border: 1px solid #D1D5DB; }
+    .badge-primary { background: var(--color-light-green); color: var(--color-highlight-1); border: 1px solid rgba(16, 185, 129, 0.35); }
     .badge-secondary { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
 
-    /* Tables (Horizontal Scroll on Mobile) */
+    /* Tables (Horizontal Scroll on Mobile + Glow Border) */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: var(--radius-sm);
       background: var(--color-main);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.08);
     }
     table {
       width: 100%;
@@ -268,32 +317,34 @@
       min-width: 600px;
     }
     th, td {
-      padding: 11px 14px;
+      padding: 12px 14px;
       text-align: left;
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid rgba(52, 75, 53, 0.1);
       font-size: 0.85rem;
     }
     th {
-      background-color: var(--color-light-green);
+      background: linear-gradient(180deg, var(--color-light-green) 0%, #DFEAE0 100%);
       color: var(--color-highlight-1);
       font-weight: 600;
       white-space: nowrap;
     }
     tr:last-child td { border-bottom: none; }
-    tr:hover td { background-color: #FAFBF9; }
+    tr:hover td { background-color: #F4F9F5; }
 
-    /* Progress Bar */
+    /* Progress Bar dengan Glow */
     .progress-track {
       width: 100%;
-      height: 10px;
-      background-color: var(--color-light-green);
+      height: 11px;
+      background-color: #DCE7DD;
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.25);
     }
     .progress-fill {
       height: 100%;
-      background-color: var(--color-highlight-1);
+      background: linear-gradient(90deg, var(--color-highlight-1), var(--color-glow-accent));
       border-radius: 999px;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
       transition: width 0.35s ease;
     }
 
@@ -314,20 +365,22 @@
       text-align: center;
     }
     .spinner {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border: 3px solid var(--color-light-green);
-      border-top-color: var(--color-highlight-1);
+      border-top-color: var(--color-glow-accent);
       border-radius: 50%;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .skeleton {
-      background: linear-gradient(90deg, #ECEEEB 25%, #F5F6F4 50%, #ECEEEB 75%);
+      background: linear-gradient(90deg, #E8EDE9 25%, #F4F7F5 50%, #E8EDE9 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
-      border-radius: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.15);
     }
     @keyframes shimmer {
       0% { background-position: 200% 0; }
@@ -344,9 +397,10 @@
       background-color: var(--color-bg);
     }
     .landing-navbar {
-      background-color: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--color-border);
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 2px 16px rgba(16, 185, 129, 0.08);
       position: sticky;
       top: 0;
       z-index: 800;
@@ -358,9 +412,9 @@
       width: 100%;
     }
     .landing-hero {
-      padding: 56px 24px 48px;
-      background: radial-gradient(circle at top right, var(--color-light-green) 0%, var(--color-bg) 65%);
-      border-bottom: 1px solid var(--color-border);
+      padding: 60px 24px 52px;
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.14) 0%, var(--color-bg) 65%);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
     }
     .hero-single {
       max-width: 780px;
@@ -383,20 +437,21 @@
     }
     .feature-card {
       background: var(--color-main);
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: var(--radius-md);
       padding: 22px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .feature-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      border-color: var(--color-glow-accent);
       box-shadow: var(--shadow-md);
     }
     .landing-footer {
       margin-top: auto;
       background: var(--color-main);
-      border-top: 1px solid var(--color-border);
+      border-top: 1px solid rgba(16, 185, 129, 0.22);
       padding: 24px;
       text-align: center;
     }
@@ -410,13 +465,14 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, var(--color-light-green), var(--color-bg) 60%);
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), var(--color-bg) 60%);
     }
     .login-card {
       width: 100%;
       max-width: 420px;
-      background: var(--color-main);
-      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(16, 185, 129, 0.42);
       border-radius: var(--radius-lg);
       padding: 32px 28px;
       box-shadow: var(--shadow-lg);
@@ -431,8 +487,10 @@
     }
     .sidebar {
       width: var(--sidebar-width);
-      background-color: var(--color-main);
-      border-right: 1px solid var(--color-border);
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(16, 185, 129, 0.26);
+      box-shadow: 4px 0 20px rgba(16, 185, 129, 0.06);
       display: flex;
       flex-direction: column;
       position: fixed;
@@ -444,7 +502,7 @@
     }
     .sidebar-brand {
       padding: 16px 18px;
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -455,7 +513,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .nav-item {
       display: flex;
@@ -467,19 +525,23 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       width: 100%;
       text-align: left;
-      transition: all 0.15s;
+      transition: all 0.2s ease;
     }
     .nav-item:hover {
-      background-color: var(--color-bg);
+      background-color: #F2F7F3;
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
     }
     .nav-item.active {
-      background-color: var(--color-highlight-1);
+      background: linear-gradient(135deg, var(--color-highlight-1), #263A27);
       color: var(--color-main);
       font-weight: 600;
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 4px 12px rgba(52, 75, 53, 0.25), 0 0 14px rgba(16, 185, 129, 0.25);
     }
     .nav-item i {
       width: 18px;
@@ -495,9 +557,11 @@
     }
     .topbar {
       height: var(--header-height);
-      background-color: var(--color-main);
-      border-bottom: 1px solid var(--color-border);
-      padding: 0 20px;
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 2px 14px rgba(16, 185, 129, 0.06);
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -506,7 +570,7 @@
       z-index: 900;
     }
     .content-area {
-      padding: 20px;
+      padding: 22px;
       max-width: 1280px;
       width: 100%;
       margin: 0 auto;
@@ -517,7 +581,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(32, 40, 32, 0.45);
+      background: rgba(20, 28, 21, 0.45);
+      backdrop-filter: blur(2px);
       z-index: 999;
     }
     @media (max-width: 992px) {
@@ -538,20 +603,26 @@
       }
     }
 
-    /* Mutaba'ah Mobile-Friendly Checkbox Item */
+    /* Mutaba'ah Mobile-Friendly Checkbox Item dengan Glow */
     .amalan-item {
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(16, 185, 129, 0.26);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: var(--color-main);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 0.15s, background-color 0.15s;
+      box-shadow: 0 2px 8px rgba(32, 40, 32, 0.03), 0 0 10px rgba(16, 185, 129, 0.08);
+      transition: all 0.2s ease;
+    }
+    .amalan-item:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+      box-shadow: 0 4px 12px rgba(32, 40, 32, 0.05), 0 0 16px rgba(16, 185, 129, 0.18);
     }
     .amalan-item.checked-done {
-      border-color: var(--color-highlight-1);
-      background-color: #F7FAF7;
+      border-color: var(--color-glow-accent);
+      background: linear-gradient(180deg, #F3FBF6 0%, #FFFFFF 100%);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.14), 0 0 18px rgba(16, 185, 129, 0.24);
     }
     .status-pill-group {
       display: flex;
@@ -559,19 +630,21 @@
       flex-wrap: wrap;
     }
     .status-pill {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 8px;
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(52, 75, 53, 0.2);
       background: var(--color-bg);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       color: var(--color-dark-text);
+      transition: all 0.18s ease;
     }
     .status-pill.active-done {
-      background: var(--color-highlight-1);
+      background: linear-gradient(135deg, var(--color-highlight-1), #263A27);
       color: #FFFFFF;
-      border-color: var(--color-highlight-1);
+      border-color: var(--color-glow-accent);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
     }
     .status-pill.active-izin {
       background: #FEF3C7;
@@ -588,7 +661,7 @@
     .podium-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px;
       align-items: end;
       margin-bottom: 20px;
     }
@@ -597,22 +670,25 @@
     }
     .podium-card {
       background: var(--color-main);
-      border: 1px solid var(--color-border);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
       text-align: center;
       position: relative;
+      box-shadow: var(--shadow-sm);
     }
     .podium-1 {
-      border: 2px solid var(--color-highlight-1);
-      background: linear-gradient(180deg, var(--color-light-green) 0%, #FFFFFF 45%);
+      border: 1.5px solid var(--color-glow-accent);
+      background: linear-gradient(180deg, #E6F4EA 0%, #FFFFFF 55%);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.18), 0 0 24px rgba(16, 185, 129, 0.28);
     }
 
     /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(32, 40, 32, 0.5);
+      background: rgba(20, 28, 21, 0.52);
+      backdrop-filter: blur(4px);
       z-index: 2000;
       display: flex;
       align-items: center;
@@ -621,12 +697,13 @@
     }
     .modal-box {
       background: var(--color-main);
+      border: 1.5px solid rgba(16, 185, 129, 0.42);
       border-radius: var(--radius-md);
       width: 100%;
       max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow-lg);
     }
 
@@ -646,6 +723,7 @@
       color: #FFFFFF;
       padding: 12px 16px;
       border-radius: var(--radius-sm);
+      border: 1px solid rgba(16, 185, 129, 0.4);
       font-size: 0.85rem;
       box-shadow: var(--shadow-md);
       display: flex;
@@ -654,8 +732,8 @@
       animation: slideIn 0.2s ease;
     }
     .toast.success { background: var(--color-highlight-1); }
-    .toast.error { background: var(--color-danger); }
-    .toast.warning { background: var(--color-warning); }
+    .toast.error { background: var(--color-danger); border-color: #FCA5A5; }
+    .toast.warning { background: var(--color-warning); border-color: #FCD34D; }
     @keyframes slideIn {
       from { transform: translateY(12px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -1003,7 +1081,7 @@
               <div id="topbar-user-name" class="text-xs font-bold"></div>
               <div id="topbar-user-role" class="text-xs text-muted"></div>
             </div>
-            <div id="topbar-avatar" style="width: 36px; height: 36px; border-radius: 50%; background: var(--color-highlight-1); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;"></div>
+            <div id="topbar-avatar" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--color-highlight-1), #263A27); border: 1px solid rgba(16, 185, 129, 0.45); box-shadow: 0 0 10px rgba(16, 185, 129, 0.25); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;"></div>
           </div>
         </div>
       </header>
@@ -1481,7 +1559,7 @@
     }
 
     /* ========================================================================
-       1. DASHBOARD & FITUR ADMIN
+1. DASHBOARD & FITUR ADMIN
        ======================================================================== */
     async function renderAdminDashboard(container) {
       try {
@@ -2139,7 +2217,7 @@
     }
 
     /* ========================================================================
-       2. INDIKATOR AMALAN & PELANGGARAN (ADMIN, MUSYRIF, MUSYRIFAH)
+2. INDIKATOR AMALAN & PELANGGARAN (ADMIN, MUSYRIF, MUSYRIFAH)
        ======================================================================== */
     async function renderIndicatorsPage(container) {
       const res = await callApi('manageAmalanIndicator', { subAction: 'LIST' });
@@ -2456,7 +2534,7 @@
     }
 
     /* ========================================================================
-       3. DASHBOARD PEMBINA & VERIFIKASI MUTABA'AH
+3. DASHBOARD PEMBINA & VERIFIKASI MUTABA'AH
        ======================================================================== */
     async function renderMentorDashboard(container) {
       const today = getTodayStr_();
@@ -2663,7 +2741,7 @@
     }
 
     /* ========================================================================
-       4. DASHBOARD SISWA & FORM MUTABA'AH HARIAN (MOBILE-FIRST)
+4. DASHBOARD SISWA & FORM MUTABA'AH HARIAN (MOBILE-FIRST)
        ======================================================================== */
     async function renderStudentDashboard(container) {
       const res = await callApi('getStudentDashboard', {});
@@ -2738,7 +2816,7 @@
             </div>
           </div>
 
-          <div class="mb-3" style="background: var(--color-light-green); padding: 12px; border-radius: 10px;">
+          <div class="mb-3" style="background: var(--color-light-green); padding: 12px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.25);">
             <div class="flex justify-between text-xs font-bold text-primary mb-1">
               <span id="mtb-summary-text">0 dari 0 amalan terlaksana</span>
               <span id="mtb-summary-pct">0%</span>
@@ -2998,7 +3076,7 @@
     }
 
     /* ========================================================================
-       5. DASHBOARD & FITUR ORANG TUA (READ ONLY + MULTI-ANAK TERVERIFIKASI)
+5. DASHBOARD & FITUR ORANG TUA (READ ONLY + MULTI-ANAK TERVERIFIKASI)
        ======================================================================== */
     async function renderParentDashboard(container, selectedChildId) {
       const res = await callApi('getParentDashboard', { studentId: selectedChildId || '' });
@@ -3214,7 +3292,7 @@
     }
 
     /* ========================================================================
-       6. LEADERBOARD / PERINGKAT DINAMIS (DENGAN KONTROL PRIVASI)
+6. LEADERBOARD / PERINGKAT DINAMIS (DENGAN KONTROL PRIVASI)
        ======================================================================== */
     async function renderLeaderboardPage(container) {
       container.innerHTML = `
@@ -3317,7 +3395,7 @@
     }
 
     /* ========================================================================
-       7. JADWAL SHOLAT & PENGINGAT BROWSER NOTIFICATION
+7. JADWAL SHOLAT & PENGINGAT BROWSER NOTIFICATION
        ======================================================================== */
     async function renderPrayerPage(container) {
       const res = await callApi('getPrayerTimes', {});
@@ -3473,7 +3551,7 @@
     }
 
     /* ========================================================================
-       8. PILOT TERBATAS 3-5 HARI, LAPORAN, AUDIT LOG & PENGATURAN ADMIN
+8. PILOT TERBATAS 3-5 HARI, LAPORAN, AUDIT LOG & PENGATURAN ADMIN
        ======================================================================== */
     async function renderAdminPilotPage(container) {
       const res = await callApi('managePilotConsent', { subAction: 'LIST' });
@@ -3731,7 +3809,7 @@
     }
 
     /* ========================================================================
-       9. PROFIL & GANTI PASSWORD PENGGUNA
+9. PROFIL & GANTI PASSWORD PENGGUNA
        ======================================================================== */
     function renderProfilePage(container) {
       const u = APP_STATE.user;
@@ -3796,7 +3874,7 @@
     }
 
     /* ========================================================================
-       10. CHART HELPER, MODAL, TOAST & SANITASI XSS
+10. CHART HELPER, MODAL, TOAST & SANITASI XSS
        ======================================================================== */
     function renderLineChart(canvasId, trendData, label, capAt100 = true) {
       const ctx = document.getElementById(canvasId);
@@ -3809,11 +3887,14 @@
           datasets: [{
             label: label,
             data: trendData.map(d => d.pct),
-            borderColor: '#344B35',
-            backgroundColor: 'rgba(52, 75, 53, 0.14)',
+            borderColor: '#10B981',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#344B35',
+            pointBorderColor: '#10B981',
             fill: true,
             tension: 0.35,
-            pointRadius: 3
+            pointRadius: 4
           }]
         },
         options: {
