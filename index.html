@@ -2721,7 +2721,7 @@
       `;
     }
 
-    function openVerifyDetailModal(studentId, studentName, dateStr, estPoints) {
+async function openVerifyDetailModal(studentId, studentName, dateStr, estPoints) {
       const cachedSub = (window._verificationSubmissionsCache || []).find(s => s.studentId === studentId);
       const pts = estPoints || (cachedSub ? cachedSub.estimatedPoints : 0);
       const doneCount = cachedSub ? cachedSub.doneCount : null;
@@ -2731,57 +2731,15 @@
         ? (cachedSub.verificationStatus === 'VERIFIED' ? '<span class="badge badge-success">Sudah Terverifikasi</span>' : '<span class="badge badge-warning">Menunggu Verifikasi</span>')
         : '<span class="badge badge-danger">Belum Mengisi Laporan</span>';
 
-      // Cek apakah backend sudah menyertakan array rincian item (entries/items/details) di dalam objek submission
-      const rawItems = cachedSub ? (cachedSub.entries || cachedSub.items || cachedSub.details || []) : [];
-
-      let detailSectionHtml = '';
-      if (rawItems.length > 0) {
-        detailSectionHtml = `
-          <div class="mb-3" style="max-height: 240px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px; background: var(--color-bg);">
-            <div class="text-xs font-bold text-primary mb-2">Rincian Amalan yang Diisi Siswa:</div>
-            <div class="flex flex-col gap-2">
-              ${rawItems.map(it => `
-                <div style="background:#FFF; padding:8px 10px; border-radius:8px; border:1px solid rgba(52,75,53,0.12);">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold">${esc(it.indicatorName || it.name || it.indicatorId)}</span>
-                    ${it.status === 'SUDAH' ? '<span class="badge badge-success">Dilaksanakan</span>' :
-                      it.status === 'IZIN' ? '<span class="badge badge-warning">Izin</span>' :
-                      '<span class="badge badge-neutral">Belum</span>'}
-                  </div>
-                  ${it.studentNote ? `<div class="text-xs text-muted mt-1">Catatan: "${esc(it.studentNote)}"</div>` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (cachedSub) {
-        detailSectionHtml = `
-          <div class="mb-3" style="background: var(--color-light-green); padding: 12px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.25);">
-            <div class="flex justify-between text-xs font-bold text-primary mb-1">
-              <span>Amalan Terlaksana: ${doneCount} dari ${totalCount} indikator</span>
-              <span>${pct}%</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
-          </div>
-        `;
-      } else {
-        detailSectionHtml = `
-          <div class="mb-3" style="background: var(--color-warning-bg); padding: 12px; border-radius: 10px; border: 1px solid #FCD34D;">
-            <p class="text-xs" style="color: var(--color-warning);">Siswa ini belum mengirim laporan mutaba’ah pada tanggal <strong>${esc(dateStr)}</strong>.</p>
-          </div>
-        `;
-      }
-
       openModal('Verifikasi Mutaba’ah: ' + studentName, `
         <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
           <span class="text-xs text-muted">Tanggal: <strong>${esc(dateStr)}</strong></span>
           ${statusText}
         </div>
-
-        ${detailSectionHtml}
-
-        ${pts ? `<p class="text-sm font-bold text-primary mb-3">Estimasi Poin Diperoleh: +${pts} Poin</p>` : ''}
-
+        <div id="modal-detail-items-area">
+          <div class="skeleton" style="height: 120px;"></div>
+        </div>
+        ${pts ? `<p class="text-sm font-bold text-primary mt-3 mb-3">Estimasi Poin Diperoleh: +${pts} Poin</p>` : '<div class="mb-3"></div>'}
         <div class="flex gap-2 flex-wrap pt-2" style="border-top: 1px solid var(--color-border);">
           <button class="btn btn-primary" ${!cachedSub ? 'disabled' : ''} onclick="executeVerifyMutabaah('${esc(studentId)}', '${esc(dateStr)}', 'VERIFIED')">
             <i class="fa-solid fa-check-double"></i> Sahkan & Berikan Poin
@@ -2791,6 +2749,69 @@
           </button>
         </div>
       `);
+
+      const detailArea = document.getElementById('modal-detail-items-area');
+      if (!detailArea) return;
+
+      const rawItems = cachedSub ? (cachedSub.entries || []) : [];
+
+      if (rawItems.length > 0) {
+        // Ambil daftar indikator untuk mencocokkan ID menjadi nama amalan
+        let indMap = {};
+        try {
+          if (!window._cachedIndicatorsMap) {
+            const indRes = await callApi('manageAmalanIndicator', { subAction: 'LIST' });
+            if (indRes.success && indRes.data && indRes.data.indicators) {
+              window._cachedIndicatorsMap = {};
+              indRes.data.indicators.forEach(i => { window._cachedIndicatorsMap[i.indicatorId] = i; });
+            }
+          }
+          indMap = window._cachedIndicatorsMap || {};
+        } catch (e) {}
+
+        detailArea.innerHTML = `
+          <div style="max-height: 260px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px; background: var(--color-bg);">
+            <div class="text-xs font-bold text-primary mb-2">Rincian Amalan yang Diisi Siswa (${doneCount}/${totalCount} terlaksana):</div>
+            <div class="flex flex-col gap-2">
+              ${rawItems.map(it => {
+                const ind = indMap[it.indicatorId] || {};
+                const namaAmalan = it.indicatorName || ind.indicatorName || it.indicatorId;
+                const kategori = ind.category ? `<span class="text-xs text-muted">(${esc(ind.category)})</span>` : '';
+                const poinAmalan = ind.points || 0;
+                return `
+                <div style="background:#FFF; padding:9px 11px; border-radius:8px; border:1px solid rgba(52,75,53,0.12);">
+                  <div class="flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-xs font-semibold">${esc(namaAmalan)}</div>
+                      ${kategori}
+                    </div>
+                    ${it.status === 'SUDAH' ? `<span class="badge badge-success"><i class="fa-solid fa-check"></i> Dilaksanakan (+${poinAmalan})</span>` :
+                      it.status === 'IZIN' ? '<span class="badge badge-warning">Izin</span>' :
+                      '<span class="badge badge-neutral">Belum</span>'}
+                  </div>
+                  ${it.studentNote ? `<div class="text-xs text-primary mt-1"><i class="fa-regular fa-comment"></i> Catatan: <em>"${esc(it.studentNote)}"</em></div>` : ''}
+                </div>
+              `}).join('')}
+            </div>
+          </div>
+        `;
+      } else if (cachedSub) {
+        detailArea.innerHTML = `
+          <div style="background: var(--color-light-green); padding: 12px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.25);">
+            <div class="flex justify-between text-xs font-bold text-primary mb-1">
+              <span>Amalan Terlaksana: ${doneCount} dari ${totalCount} indikator</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      } else {
+        detailArea.innerHTML = `
+          <div style="background: var(--color-warning-bg); padding: 12px; border-radius: 10px; border: 1px solid #FCD34D;">
+            <p class="text-xs" style="color: var(--color-warning);">Siswa ini belum mengirim laporan mutaba’ah pada tanggal <strong>${esc(dateStr)}</strong>.</p>
+          </div>
+        `;
+      }
     }
 
     async function executeVerifyMutabaah(studentId, dateStr, status) {
